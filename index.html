@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💀 Has sido hackeado 💀</title>
+    <style>
+        :root {
+            --bg: #020409;
+            --green: #00ff6a;
+            --red: #ff3b3b;
+            --gray: #9ea1a6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Courier New", monospace;
+            background: radial-gradient(circle at top, #06111a 0, #020409 40%, #000000 100%);
+            color: var(--green);
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 92%;
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 16px;
+            padding: 24px 18px 28px;
+            box-shadow: 0 0 25px rgba(0, 255, 106, 0.3);
+            border: 1px solid rgba(0, 255, 106, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scan-bar {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(to bottom,
+                rgba(0, 255, 106, 0) 0%,
+                rgba(0, 255, 106, 0.4) 50%,
+                rgba(0, 255, 106, 0) 100%);
+            animation: scan 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); opacity: 0; }
+            15% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translateY(120%); opacity: 0; }
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            font-size: 1.9rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h1 span.skull {
+            color: var(--red);
+            margin: 0 4px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+
+        .terminal {
+            background: #020509;
+            border-radius: 10px;
+            padding: 14px 12px;
+            border: 1px solid rgba(0, 255, 106, 0.3);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            max-height: 260px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .terminal::before {
+            content: "root@evento:~$";
+            display: block;
+            color: var(--gray);
+            margin-bottom: 6px;
+        }
+
+        .line {
+            white-space: pre-wrap;
+        }
+
+        .line.error {
+            color: var(--red);
+        }
+
+        .line.ok {
+            color: var(--green);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            background: var(--green);
+            margin-left: 2px;
+            animation: blink 0.9s step-start infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .badge {
+            margin-top: 14px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .badge span {
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .disclaimer {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--gray);
+            opacity: 0.85;
+        }
+
+        .btn-ok {
+            margin: 18px auto 0;
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 255, 106, 0.7);
+            background: transparent;
+            color: var(--green);
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+        }
+
+        .btn-ok:hover {
+            background: rgba(0, 255, 106, 0.1);
+            box-shadow: 0 0 10px rgba(0, 255, 106, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-ok:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            .terminal {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="scan-bar"></div>
+
+    <h1>
+        <span class="skull">💀</span>
+        HAS SIDO HACKEADO
+        <span class="skull">💀</span>
+    </h1>
+    <div class="subtitle">
+        Tranquilidad... solo es una broma del evento 😉
+    </div>
+
+    <div class="terminal" id="terminal"></div>
+
+    <div class="badge">
+        Sistema comprometido por: <span>El Equipo del Evento</span>
+    </div>
+
+    <div class="disclaimer">
+        Ningún dato real ha sido dañado en la creación de este meme tecnológico.  
+        Solo queríamos ver tu cara cuando leyeras esto 🤭
+    </div>
+
+    <div style="text-align:center;">
+        <button class="btn-ok" onclick="window.close();">
+            Vale, ya he caído 😅
+        </button>
+    </div>
+</div>
+
+<script>
+    const lines = [
+        "[+] Conectando al dispositivo...",
+        "[+] IP encontrada: 192.168.🤫.🤫",
+        "[+] Escaneando puertos... 80, 443, 1337",
+        "[!] Vulnerabilidad encontrada: USUARIO-CONFIADO-QUE-ESCANEA-CODIGOS-QR",
+        "[+] Iniciando hackeo ultra avanzado (patentado)...",
+        "[+] Descifrando contraseña: ********",
+        "[OK] Contraseña encontrada: \"meencantanelwifi\"",
+        "",
+        ">>> TRANQUIL@, ES UNA BROMA 😁",
+        ">>> No hemos recogido ningún dato ni tocado nada de tu móvil.",
+        ">>> Pero ahora ya sabes: piensa antes de escanear 😉"
+    ];
+
+    const terminal = document.getElementById("terminal");
+    let currentLine = 0;
+    let currentChar = 0;
+    let printing = true;
+
+    const lineElement = document.createElement("div");
+    lineElement.className = "line";
+    terminal.appendChild(lineElement);
+
+    const cursor = document.createElement("span");
+    cursor.className = "cursor";
+    cursor.innerHTML = " ";
+    lineElement.appendChild(cursor);
+
+    function type() {
+        if (!printing) return;
+
+        if (currentLine < lines.length) {
+            const text = lines[currentLine];
+
+            if (currentChar < text.length) {
+                cursor.before(text[currentChar]);
+                currentChar++;
+                setTimeout(type, 25 + Math.random() * 40);
+            } else {
+                // Termina la línea
+                cursor.remove();
+                const newLine = document.createElement("div");
+                newLine.className = "line";
+                terminal.appendChild(newLine);
+
+                // Crear nueva línea con cursor
+                currentLine++;
+                currentChar = 0;
+                if (currentLine < lines.length) {
+                    const lastLine = document.createElement("div");
+                    lastLine.className = "line";
+                    terminal.appendChild(lastLine);
+                    lastLine.appendChild(cursor);
+                }
+
+                // Scroll suave dentro del terminal
+                terminal.scrollTop = terminal.scrollHeight;
+                setTimeout(type, 200);
+            }
+        } else {
+            // Cuando termina todo el texto, deja el cursor parpadeando al final
+            cursor.remove();
+        }
+    }
+
+    // Iniciar animación de escritura
+    type();
+</script>
+</body>
+</html>
